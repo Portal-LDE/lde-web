@@ -2,30 +2,32 @@ import Image from "next/image";
 import { Camera, Play } from "lucide-react";
 import { io } from "next/cache";
 import { Suspense } from "react";
+import Link from "next/link";
+import { officialChannelLinks } from "@/lib/official-channel-links";
 
 const quickLinks = [
-    { label: "Início", href: "" },
-    { label: "Cursos", href: "" },
-    { label: "Novidades", href: "" },
-    { label: "Sobre nós", href: "" },
-    { label: "Canais Oficiais", href: "" },
+    { label: "Início", href: "/" },
+    { label: "Cursos", href: "/courses" },
+    { label: "Novidades", href: "/news" },
+    { label: "Sobre nós", href: "/aboutUs" },
+    { label: "Canais Oficiais", href: "/contact" },
 ];
 
 const officialChannels = [
-    { label: "YouTube", href: "" },
-    { label: "Blog Oficial", href: "" },
-    { label: "Site Institucional", href: "" },
-    { label: "Instagram", href: "" },
-    { label: "Telegram", href: "" },
-    { label: "Galeria / Behance", href: "" },
-    { label: "Facebook", href: "" },
-    { label: "Twitter / X", href: "" },
+    { label: "YouTube", href: officialChannelLinks.youtube },
+    { label: "Blog Oficial", href: officialChannelLinks.blog },
+    { label: "Site Institucional", href: officialChannelLinks.institutionalSite },
+    { label: "Instagram", href: officialChannelLinks.instagram },
+    { label: "Telegram", href: officialChannelLinks.telegram },
+    { label: "Galeria / Behance", href: officialChannelLinks.behance },
+    { label: "Facebook", href: officialChannelLinks.facebook },
+    { label: "Twitter / X", href: officialChannelLinks.twitter },
 ];
 
 const socialLinks = [
-    { label: "Facebook", href: "" },
-    { label: "Instagram", href: "" },
-    { label: "YouTube", href: "" },
+    { label: "Facebook", href: officialChannelLinks.facebook },
+    { label: "Instagram", href: officialChannelLinks.instagram },
+    { label: "YouTube", href: officialChannelLinks.youtube },
 ];
 
 async function CurrentYear() {
@@ -65,12 +67,12 @@ const Footer = () => {
                         <ul className="flex flex-col gap-2">
                             {quickLinks.map((link) => (
                                 <li key={link.label}>
-                                    <a
-                                        href={link.href || undefined}
+                                    <Link
+                                        href={link.href}
                                         className="text-sm text-slate-300 transition-colors hover:text-amber-400"
                                     >
                                         {link.label}
-                                    </a>
+                                    </Link>
                                 </li>
                             ))}
                         </ul>
@@ -84,7 +86,9 @@ const Footer = () => {
                             {officialChannels.map((channel) => (
                                 <li key={channel.label}>
                                     <a
-                                        href={channel.href || undefined}
+                                        href={channel.href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
                                         className="text-sm text-slate-300 underline underline-offset-2 transition-colors hover:text-amber-400"
                                     >
                                         {channel.label}
@@ -104,7 +108,9 @@ const Footer = () => {
                     {socialLinks.map(({ label, href }) => (
                         <a
                             key={label}
-                            href={href || undefined}
+                            href={href}
+                            target="_blank"
+                            rel="noopener noreferrer"
                             aria-label={label}
                             className="flex size-9 items-center justify-center rounded-full bg-amber-400 text-slate-900 transition-colors hover:bg-amber-300"
                         >

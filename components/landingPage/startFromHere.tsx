@@ -21,12 +21,12 @@ const StartFromHere = () => {
     ]
     return (
         <div className="w-full max-w-[1200px] mx-auto flex flex-col gap-8 py-16 px-4">
-            <h2 className="text-center text-primary">Comece por aqui</h2>
+            <h2 className="text-center text-blue-950">Comece por aqui</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {startForHereContent.map((item, index) => (
                 <div key={index} className="flex flex-col items-center gap-2 p-4 border rounded-lg shadow-md">
-                <item.icon className="size-12 text-primary" />
-                <h3 className="text-primary">{item.title}</h3>
+                <item.icon className="size-12 text-blue-950" />
+                <h3 className="text-blue-950">{item.title}</h3>
                 <p className="text-center">{item.desc}</p>
                 </div>
             ))}
