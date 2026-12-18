@@ -1,17 +1,21 @@
-import Image from "next/image";
+import FeaturedCourses from "@/components/landingPage/featuredCourses";
+import FeaturedNews from "@/components/landingPage/featuredNews";
+import Footer from "@/components/landingPage/footer";
+import Header from "@/components/landingPage/header";
+import Hero from "@/components/landingPage/hero";
+import StartFromHere from "@/components/landingPage/startFromHere";
+
+
 
 export default function Home() {
   return (
-    <div className="w-full h-112px shadow-[0px_4px_4px_0px_#00000040]">
-      <div className="max-w-[1100px] mx-auto">
-        <Image
-          src="/logo.png"
-          alt="LDE logo"
-          width={176}
-          height={72}
-          priority
-        />
-      </div>
-    </div>
+    <>
+      <Header />
+      <Hero />
+      <StartFromHere />
+      <FeaturedCourses />
+      <FeaturedNews />
+      <Footer />
+    </>
   );
 }
